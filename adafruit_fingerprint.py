@@ -489,7 +489,7 @@ class Adafruit_Fingerprint:
             packet.append(checksum & 0xFF)
 
             self._print_debug("_send_data sending packet:", packet, data_type="hex")
-            self._uart.write(packet)
+            self._uart.write(bytearray(packet))
 
     def soft_reset(self):
         """Performs a soft reset of the sensor"""
